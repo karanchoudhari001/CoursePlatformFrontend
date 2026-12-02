@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+/* Paste into index.css, right after: @import "tailwindcss"; */
+@theme {
+  --font-display: "Gabarito", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hind", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0e1445;        /* navy text + hard shadows */
+  --color-ink-soft: #4b5280;   /* secondary text */
+  --color-pen: #1f2fa8;        /* Reynolds-pen blue, primary */
+  --color-pen-700: #18268a;
+  --color-pen-100: #dde3ff;
+  --color-pen-50: #eef1ff;     /* notebook paper tint */
+  --color-marker: #ffd43b;     /* highlighter yellow */
+  --color-marker-600: #ffc800;
+  --color-stamp: #d6293e;      /* rubber-stamp red, used sparingly */
+  --color-rule: #d3d9f3;       /* ruled-line blue */
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-ink);
+  background: #fff;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Notebook ruling, used on the hero and course covers */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom, transparent 0 31px, rgb(31 47 168 / 0.09) 31px 32px
+  );
+}
+
+/* Hall-ticket shape: semicircle notches cut into both sides at the tear line.
+   Set --cut to the stub height (distance from the bottom edge to the tear line). */
+.ticket {
+  --r: 0.65rem;
+  --cut: 4.5rem;
+  --y: calc(100% - var(--cut));
+  -webkit-mask:
+    radial-gradient(var(--r) at 0 var(--y), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(var(--r) at 100% var(--y), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(var(--r) at 0 var(--y), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(var(--r) at 100% var(--y), #0000 98%, #000) right / 51% 100% no-repeat;
+}
